@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Art and Aesthetic | Handmade Calligraphy, Nikah Canvases &amp; Custom Art</title>
-    <meta name="description" content="Art and Aesthetic is a creative handmade art studio specializing in bespoke calligraphy canvases, Nikah artwork, framed pieces, hand-painted T-shirts, hijabs, and tote bags.">
+    <title>Art and Aesthetics | Handmade Calligraphy, Nikah Canvases &amp; Custom Art</title>
+    <meta name="description" content="Art and Aesthetics is a creative handmade art studio specializing in bespoke calligraphy canvases, Nikah artwork, framed pieces, hand-painted T-shirts, hijabs, and tote bags.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@
                     AA
                 </div>
                 <div class="min-w-0">
-                    <span class="font-serif text-lg sm:text-2xl font-semibold tracking-tight text-ink block leading-none truncate">Art and Aesthetic</span>
+                    <span class="font-serif text-lg sm:text-2xl font-semibold tracking-tight text-ink block leading-none truncate">Art and Aesthetics</span>
                     <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-muted hidden sm:block">Handmade Calligraphy Studio</span>
                 </div>
             </a>
@@ -86,7 +86,7 @@
                 </h1>
 
                 <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
-                    <strong>Art and Aesthetic</strong> is a creative handmade art brand crafting bespoke calligraphy on canvases, framed keepsakes, T-shirts, hijabs, and tote bags — alongside customized Nikah canvases and personalized gifts.
+                    <strong>Art and Aesthetics</strong> is a creative handmade art brand crafting bespoke calligraphy on canvases, framed keepsakes, T-shirts, hijabs, and tote bags — alongside customized Nikah canvases and personalized gifts.
                 </p>
 
                 <div class="flex flex-wrap items-center gap-3.5 pt-2">
@@ -589,16 +589,62 @@
                     </div>
                 </div>
 
-                <form id="custom-order-form" class="space-y-5">
+                <form id="custom-order-form" action="https://formspree.io/f/mljbydkq" method="POST" class="space-y-5">
+                    <input type="hidden" name="order_bag_items" id="hidden-bag-items" value="None (Custom Inquiry)">
+                    <input type="hidden" name="estimated_base_total" id="hidden-bag-total" value="₹0">
+                    <input type="hidden" name="_subject" value="New Order / Custom Commission — Art and Aesthetics">
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label for="cust-name" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Your Name</label>
-                            <input id="cust-name" type="text" required placeholder="e.g. Ayesha Khan" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold">
+                            <label for="cust-name" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Full Name *</label>
+                            <input id="cust-name" name="full_name" type="text" required placeholder="e.g. Ayesha Khan" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold">
                         </div>
                         <div>
+                            <label for="cust-phone" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Phone / WhatsApp Number *</label>
+                            <input id="cust-phone" name="phone" type="tel" required placeholder="e.g. +91 98765 43210" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="cust-email" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Email Address *</label>
+                            <input id="cust-email" name="email" type="email" required placeholder="e.g. ayesha@example.com" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold">
+                        </div>
+                        <div>
+                            <label for="cust-payment" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Preferred Payment Method *</label>
+                            <select id="cust-payment" name="payment_method" required class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold">
+                                <option value="UPI (GPay / PhonePe / Paytm)">UPI (GPay / PhonePe / Paytm)</option>
+                                <option value="Bank Transfer / NEFT">Bank Transfer / NEFT</option>
+                                <option value="Confirm Payment Details After Artwork Quote">Confirm Payment After Quote</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="cust-address" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Shipping / Delivery Address *</label>
+                        <input id="cust-address" name="shipping_address" type="text" required placeholder="House/Flat No., Building, Street, Landmark" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="cust-city" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">City *</label>
+                            <input id="cust-city" name="city" type="text" required placeholder="e.g. Patna" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold">
+                        </div>
+                        <div>
+                            <label for="cust-state" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">State *</label>
+                            <input id="cust-state" name="state" type="text" required placeholder="e.g. Bihar" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold">
+                        </div>
+                        <div>
+                            <label for="cust-pincode" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">PIN Code *</label>
+                            <input id="cust-pincode" name="pincode" type="text" required pattern="[0-9]{6}" maxlength="6" placeholder="e.g. 800001" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
                             <label for="cust-category" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Custom / Primary Piece</label>
-                            <select id="cust-category" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold">
-                                <option value="Custom Commission (From Bag / Notes)">Custom Commission (From Bag / Notes)</option>
+                            <select id="cust-category" name="product_category" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold">
+                                <option value="Items in Order Bag / Custom Commission">Items in Order Bag / Custom Commission</option>
                                 <option value="Calligraphy Canvas — A5 (₹250)">Calligraphy Canvas — A5 (₹250)</option>
                                 <option value="Calligraphy Canvas — A4 (₹400–₹500)">Calligraphy Canvas — A4 (₹400–₹500)</option>
                                 <option value="Calligraphy Canvas — A2 (₹800–₹850)">Calligraphy Canvas — A2 (₹800–₹850)</option>
@@ -615,29 +661,30 @@
                                 <option value="Hand-Painted Hijab / Personalized Gift">Hand-Painted Hijab / Personalized Gift</option>
                             </select>
                         </div>
+                        <div>
+                            <label for="cust-variant" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Size / Sleeve / Color Preference</label>
+                            <input id="cust-variant" name="size_or_color_preference" type="text" placeholder="e.g. T-Shirt Size M, Ivory &amp; Gold" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold">
+                        </div>
                     </div>
 
                     <div>
-                        <label for="cust-details" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Custom Names, Calligraphy Text &amp; Design Notes</label>
-                        <textarea id="cust-details" rows="3" required placeholder="Share names/initials, preferred colors, Urdu/Arabic/English text, T-shirt size, or Nikah date..." class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold"></textarea>
+                        <label for="cust-details" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Customization Notes (Names, Calligraphy Text, Nikah Date) *</label>
+                        <textarea id="cust-details" name="customization_notes" rows="3" required placeholder="Share names/initials, preferred Arabic/Urdu/English text, colors, or Nikah date..." class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-linen/50 text-sm focus:outline-none focus:border-gold"></textarea>
                     </div>
 
-                    <button type="submit" class="w-full py-3.5 rounded-full bg-ink text-linen text-sm font-semibold hover:bg-gold transition-colors">
-                        Generate Order Summary
+                    <button id="submit-order-btn" type="submit" class="w-full py-3.5 rounded-full bg-ink text-linen text-sm font-semibold hover:bg-gold transition-colors">
+                        Place Order Now
                     </button>
 
-                    <div id="order-preview" class="hidden p-4 rounded-2xl bg-cream border border-gold/30 text-sm text-ink space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <p class="font-semibold text-gold">Ready-to-Send Order Summary</p>
-                            <div class="flex items-center gap-2">
-                                <button id="copy-order-btn" type="button" class="px-3 py-1.5 rounded-full bg-white border border-ink/15 text-ink text-xs font-semibold hover:border-gold transition-colors">Copy Message</button>
-                                <a id="ig-dm-order-btn" href="https://www.instagram.com/artn.aesthetics/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ink text-linen text-xs font-semibold hover:bg-gold transition-colors">
-                                    <span>Copy &amp; DM @artn.aesthetics</span>
-                                </a>
-                            </div>
-                        </div>
-                        <p id="order-preview-text" class="text-xs text-ink/80 whitespace-pre-line font-mono bg-white/70 p-3 rounded-xl border border-ink/10"></p>
-                        <p class="text-[11px] text-muted">Clicking <strong>Copy &amp; DM @artn.aesthetics</strong> copies your order summary and opens her Instagram profile so you can paste &amp; send directly.</p>
+                    <div id="order-status-success" class="hidden p-5 rounded-2xl bg-cream border border-gold/40 text-sm text-ink space-y-2">
+                        <p class="font-serif text-xl font-semibold text-gold">Order Received — Thank You!</p>
+                        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                            Your order and shipping details have been submitted to <strong>Art and Aesthetics</strong>. We will reach out shortly on your phone/email to confirm your artwork details and delivery timeline.
+                        </p>
+                    </div>
+
+                    <div id="order-status-error" class="hidden p-4 rounded-2xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-800">
+                        Something went wrong while submitting your order. Please try again in a moment.
                     </div>
                 </form>
             </div>
@@ -660,7 +707,7 @@
     <footer class="bg-ink text-linen/80 border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8 pb-20 md:pb-10">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
             <div>
-                <span class="font-serif text-lg text-linen font-semibold">Art and Aesthetic</span>
+                <span class="font-serif text-lg text-linen font-semibold">Art and Aesthetics</span>
                 <span class="block text-xs text-linen/60">Handmade Calligraphy &bull; Nikah Canvases &bull; Custom Art &bull; <a href="https://www.instagram.com/artn.aesthetics/" target="_blank" rel="noopener noreferrer" class="text-goldlight hover:underline">@artn.aesthetics</a></span>
             </div>
             <p class="text-xs text-linen/60">
@@ -670,7 +717,7 @@
     </footer>
 
     <!-- Floating Instagram Contact Pill -->
-    <a href="https://www.instagram.com/artn.aesthetics/" target="_blank" rel="noopener noreferrer" aria-label="Contact Art and Aesthetic on Instagram" class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-ink text-linen shadow-xl border border-gold/40 hover:bg-gold hover:border-gold transition-all">
+    <a href="https://www.instagram.com/artn.aesthetics/" target="_blank" rel="noopener noreferrer" aria-label="Contact Art and Aesthetics on Instagram" class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-ink text-linen shadow-xl border border-gold/40 hover:bg-gold hover:border-gold transition-all">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -772,36 +819,53 @@
             document.getElementById('custom-order').scrollIntoView({ behavior: 'smooth' });
         });
 
-        // 4. Order Summary Generator & Copy
-        document.getElementById('custom-order-form').addEventListener('submit', function (e) {
+        // 4. Formspree Order Checkout Submission (No Instagram Redirect)
+        const orderForm = document.getElementById('custom-order-form');
+        const submitBtn = document.getElementById('submit-order-btn');
+        const successBox = document.getElementById('order-status-success');
+        const errorBox = document.getElementById('order-status-error');
+        const hiddenBagItems = document.getElementById('hidden-bag-items');
+        const hiddenBagTotal = document.getElementById('hidden-bag-total');
+
+        orderForm.addEventListener('submit', async function (e) {
             e.preventDefault();
-            const name = document.getElementById('cust-name').value.trim();
-            const cat = document.getElementById('cust-category').value;
-            const details = document.getElementById('cust-details').value.trim();
-            let bagText = '';
+            successBox.classList.add('hidden');
+            errorBox.classList.add('hidden');
+
             if (bag.length > 0) {
                 const total = bag.reduce((s, x) => s + x.price, 0);
-                bagText = `\nSelected Items:\n` + bag.map(x => `• ${x.name} (₹${x.price})`).join('\n') + `\nEstimated Base Total: ₹${total.toLocaleString('en-IN')}\n`;
+                hiddenBagItems.value = bag.map(x => `${x.name} (₹${x.price})`).join(', ');
+                hiddenBagTotal.value = `₹${total.toLocaleString('en-IN')}`;
+            } else {
+                hiddenBagItems.value = 'None (Custom Commission)';
+                hiddenBagTotal.value = 'Custom Quote';
             }
-            const summary = `Hi Art and Aesthetic! I'd like to place a custom order:\n\nName: ${name}\nFocus: ${cat}${bagText}\nCustomization Notes:\n${details}`;
-            document.getElementById('order-preview-text').textContent = summary;
-            document.getElementById('order-preview').classList.remove('hidden');
-        });
 
-        document.getElementById('copy-order-btn').addEventListener('click', async function () {
-            const text = document.getElementById('order-preview-text').textContent;
-            try {
-                await navigator.clipboard.writeText(text);
-                this.textContent = 'Copied ✓';
-                setTimeout(() => { this.textContent = 'Copy Message'; }, 1500);
-            } catch (e) {}
-        });
+            const origText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting Order...';
 
-        document.getElementById('ig-dm-order-btn').addEventListener('click', async function () {
-            const text = document.getElementById('order-preview-text').textContent;
             try {
-                await navigator.clipboard.writeText(text);
-            } catch (e) {}
+                const formData = new FormData(orderForm);
+                const res = await fetch('https://formspree.io/f/mljbydkq', {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (res.ok) {
+                    orderForm.reset();
+                    bag.length = 0;
+                    renderBag();
+                    successBox.classList.remove('hidden');
+                } else {
+                    errorBox.classList.remove('hidden');
+                }
+            } catch (err) {
+                errorBox.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = origText;
+            }
         });
     </script>
 </body>
