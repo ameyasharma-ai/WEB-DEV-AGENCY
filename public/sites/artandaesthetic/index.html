@@ -627,11 +627,17 @@
                     </button>
 
                     <div id="order-preview" class="hidden p-4 rounded-2xl bg-cream border border-gold/30 text-sm text-ink space-y-3">
-                        <div class="flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
                             <p class="font-semibold text-gold">Ready-to-Send Order Summary</p>
-                            <button id="copy-order-btn" type="button" class="px-3 py-1 rounded-full bg-ink text-linen text-xs font-semibold hover:bg-gold transition-colors">Copy Message</button>
+                            <div class="flex items-center gap-2">
+                                <button id="copy-order-btn" type="button" class="px-3 py-1.5 rounded-full bg-white border border-ink/15 text-ink text-xs font-semibold hover:border-gold transition-colors">Copy Message</button>
+                                <a id="ig-dm-order-btn" href="https://www.instagram.com/artn.aesthetics/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ink text-linen text-xs font-semibold hover:bg-gold transition-colors">
+                                    <span>Copy &amp; DM @artn.aesthetics</span>
+                                </a>
+                            </div>
                         </div>
                         <p id="order-preview-text" class="text-xs text-ink/80 whitespace-pre-line font-mono bg-white/70 p-3 rounded-xl border border-ink/10"></p>
+                        <p class="text-[11px] text-muted">Clicking <strong>Copy &amp; DM @artn.aesthetics</strong> copies your order summary and opens her Instagram profile so you can paste &amp; send directly.</p>
                     </div>
                 </form>
             </div>
@@ -655,13 +661,23 @@
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
             <div>
                 <span class="font-serif text-lg text-linen font-semibold">Art and Aesthetic</span>
-                <span class="block text-xs text-linen/60">Handmade Calligraphy &bull; Nikah Canvases &bull; Custom Art</span>
+                <span class="block text-xs text-linen/60">Handmade Calligraphy &bull; Nikah Canvases &bull; Custom Art &bull; <a href="https://www.instagram.com/artn.aesthetics/" target="_blank" rel="noopener noreferrer" class="text-goldlight hover:underline">@artn.aesthetics</a></span>
             </div>
             <p class="text-xs text-linen/60">
                 Crafted by <a href="https://www.arclanestudios.space" target="_blank" rel="noopener" class="text-goldlight hover:underline">Arclane Studios</a>
             </p>
         </div>
     </footer>
+
+    <!-- Floating Instagram Contact Pill -->
+    <a href="https://www.instagram.com/artn.aesthetics/" target="_blank" rel="noopener noreferrer" aria-label="Contact Art and Aesthetic on Instagram" class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-ink text-linen shadow-xl border border-gold/40 hover:bg-gold hover:border-gold transition-all">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span class="text-xs font-semibold tracking-wide">@artn.aesthetics</span>
+    </a>
 
     <script>
         // 1. Portfolio Category Filter
@@ -778,6 +794,13 @@
                 await navigator.clipboard.writeText(text);
                 this.textContent = 'Copied ✓';
                 setTimeout(() => { this.textContent = 'Copy Message'; }, 1500);
+            } catch (e) {}
+        });
+
+        document.getElementById('ig-dm-order-btn').addEventListener('click', async function () {
+            const text = document.getElementById('order-preview-text').textContent;
+            try {
+                await navigator.clipboard.writeText(text);
             } catch (e) {}
         });
     </script>
