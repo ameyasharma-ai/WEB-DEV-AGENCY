@@ -33,6 +33,15 @@ export default function middleware(req: NextRequest) {
   // e.g. "fitversegym.arclanestudios.space" or "fitversegym.localhost"
   const isMainHost = mainHosts.some((h) => currentHost === h);
 
+  // Route /demo/<slug> cleanly to the multi-tenant gaming hub
+  if (isMainHost && url.pathname.startsWith("/demo/")) {
+    const targetPath = url.pathname.replace(/^\/demo/, "") + url.search;
+    return NextResponse.redirect(
+      new URL(`https://arclane-gaming-hub.vercel.app${targetPath}`),
+      307
+    );
+  }
+
   if (!isMainHost) {
     let subdomain = "";
     if (currentHost.endsWith(".arclanestudios.space")) {
