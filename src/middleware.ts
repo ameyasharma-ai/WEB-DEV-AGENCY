@@ -33,11 +33,14 @@ export default function middleware(req: NextRequest) {
   // e.g. "fitversegym.arclanestudios.space" or "fitversegym.localhost"
   const isMainHost = mainHosts.some((h) => currentHost === h);
 
-  // Route /demo/<slug> cleanly to the multi-tenant gaming hub
+  // Route /demo/<slug> cleanly
   if (isMainHost && url.pathname.startsWith("/demo/")) {
+    if (url.pathname === "/demo/art-and-aesthetics" || url.pathname === "/demo/art-and-aesthetics/") {
+      return NextResponse.rewrite(new URL("/sites/artandaesthetic/index.html", req.url));
+    }
     const targetPath = url.pathname.replace(/^\/demo/, "") + url.search;
     return NextResponse.redirect(
-      new URL(`https://arclane-gaming-hub.vercel.app${targetPath}`),
+      new URL(`https://arclane-gaming-hub-live.vercel.app${targetPath}`),
       307
     );
   }
